@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Client Management</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Login Overlay Style */
+        #loginSection {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #002e5d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        /* Dashboard Style */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #002e5d;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #004080;
+        }
+
+        .edit-btn { background: orange; width: auto; padding: 5px 15px; margin-right: 5px; }
+        .delete-btn { background: red; width: auto; padding: 5px 15px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th { background-color: #002e5d; color: white; }
+        tr:hover { background-color: #f9f9f9; }
+
+        .status-badge { font-weight: bold; color: #002e5d; }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="loginSection">
+        <div class="login-card">
+            <h2 style="color: #002e5d; margin-top: 0;">Admin Login</h2>
+            <p>শুধুমাত্র অথরাইজড এডমিনদের জন্য</p>
+            <input type="email" id="adminEmail" placeholder="Admin Email" required>
+            <input type="password" id="adminPass" placeholder="Password" required>
+            <button onclick="checkAdminLogin()">LOGIN NOW</button>
+            <p id="errorMsg" style="color: red; font-size: 14px; display: none; margin-top: 10px;">ভুল ইমেইল বা পাসওয়ার্ড!</p>
+        </div>
+    </div>
+
+    <div class="container" id="mainDashboard" style="display: none;">
+        <div class="admin-card">
+            <h2>Admin Dashboard</h2>
+            <p>নতুন ক্লায়েন্ট যোগ করুন বা আপডেট করুন</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <label>Client Applied Gmail</label>
+                    <input type="email" id="cEmail" placeholder="example@mail.com" required>
+                </div>
+                <div>
+                    <label>Client Name</label>
+                    <input type="text" id="cName" placeholder="Full Name" required>
+                </div>
+                <div>
+                    <label>Passport Number</label>
+                    <input type="text" id="cPassport" placeholder="Passport Number" required>
+                </div>
+                <div>
+                    <label>Visa Type</label>
+                    <select id="visatype">
+                        <option value="Select Type">Select Client Visa Type</option>
+                        <option value="Work Permit Visa">Work Permit Visa</option>
+                        <option value="Tourist Visa">Tourist Visa</option>
+                        <option value="Study Visa">Study Visa</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Update Status</label>
+                    <select id="vStatus">
+                        <option value="Processing">Processing</option>
+                        <option value="Applied Successfully">Applied Successfully</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Approved">Visa Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Passport Expiry date</label>
+                    <input type="text" id="cExpiryNumber" placeholder="Enter Expiry Date" required>
+                </div>
+            </div>
+            <button onclick="updateDatabase()" style="margin-top: 20px;">SAVE / UPDATE DATA</button>
+        </div>
+
+        <h3>Client List (নিবন্ধিত ক্লায়েন্ট তালিকা)</h3>
+        <table id="clientTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Gmail</th>
+                    <th>Passport</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+
+</body>
+
+</html>
